@@ -149,11 +149,28 @@
     if(side==='L'){
       if(selLeft===id){ el.classList.remove('selected'); selLeft=null; return; }
       document.querySelectorAll('#leftList .item').forEach(x=>x.classList.remove('selected'));
-      el.classList.add('selected'); se(){
-    let correct=0; for(const [l,r] of Object.entries(connections)) if(l===r) correct++;
-    checked=true; scoreEl.textContent = `得分：${correct} / ${items.length}`; drawAll();
+      el.classList.add('selected'); selLeft = id;
+    }else{
+      if(selRight===id){ el.classList.remove('selected'); selRight=null; return; }
+      document.querySelectorAll('#rightList .item').forEach(x=>x.classList.remove('selected'));
+      el.classList.add('selected'); selRight = id;
+    }
+    connectNow();
   }
-  function resetAll(){ connections={}; checked=false; selLeft=null; scoreEl.textContent = `得分：0 / ${items.length}`; drawAll(); }
+  function bindClicks(){
+    document.querySelectorAll('.item').forEach(el=>{
+      el.addEventListener('click',()=>{
+        if(checked) return; // 判分后锁定
+        toggleSelect(el);
+      });
+    });
+  }
+
+  function checkScore(){
+    let correct=0; for(const [l,r] of Object.entries(connections)) if(l===r) correct++;
+    checked=true; clearSelections(); scoreEl.textContent = `得分：${correct} / ${items.length}`; drawAll();
+  }
+  function resetAll(){ connections={}; checked=false; clearSelections(); scoreEl.textContent = `得分：0 / ${items.length}`; drawAll(); }
 
   document.getElementById('btnCheck').onclick = checkScore;
   document.getElementById('btnReset').onclick = resetAll;
